@@ -16,8 +16,11 @@ LINE = (
 
 
 def main() -> None:
+    # Gate check, mirrored locally so a bad edit fails here first:
+    # one sentence, at most 25 words and 200 characters.
     assert 1 <= len(LINE) <= 200, len(LINE)
     assert len(LINE.split()) <= 25, len(LINE.split())
+    assert LINE.startswith("Grandma,"), LINE
     assert "\n" not in LINE
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
